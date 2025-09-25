@@ -1,0 +1,243 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body,
+html {
+  height: 100%;
+  background-color: #ADD8E6;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+.app {
+  margin: 20px auto;
+  padding: 20px;
+  max-width: 1100px;
+  background-color: white;
+  border-radius: 8px;
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+h1 {
+  text-align: center;
+  font-size: 2rem;
+  color: #333;
+}
+
+h2 {
+  margin-top: 12px;
+  margin-bottom: 8px;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.container {
+  display: flex;
+  gap: 30px;
+  padding: 20px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.details-section {
+  flex: 1;
+  min-width: 360px;
+}
+
+input {
+  padding: 12px;
+  margin: 6px 0;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  width: 100%;
+  max-width: 250px;
+  display: block;
+  font-size: 1rem;
+}
+
+input:focus {
+  outline: none;
+  border-color: #6c0f97;
+  box-shadow: 0 0 5px rgba(108, 15, 151, 0.5);
+}
+
+button {
+  padding: 12px 24px;
+  background-color: #000000;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin-top: 8px;
+}
+
+button:hover {
+  background-color: #6c0f97;
+  transform: translateY(-2px);
+}
+
+.cancel-btn {
+  margin-left: 10px;
+  background-color: gray;
+}
+
+.reset-btn {
+  margin-top: 10px;
+  background-color: #0c0101ff;
+  color: white;
+}
+
+.expense-list ul {
+  list-style: none;
+  padding: 0;
+  margin-top: 12px;
+}
+
+.expense-list li {
+  margin: 8px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 8px;
+  background: #f7f7fb;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.expense-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.expense-list button {
+  padding: 6px 12px;
+  background-color: #0a0100;
+  color: white;
+  border-radius: 6px;
+}
+
+.expense-list button:hover {
+  background-color: #6c0f97;
+}
+
+.summaryd p {
+  font-weight: bold;
+  font-size: 1.05em;
+  color: rgb(98, 98, 133);
+  margin-bottom: 8px;
+}
+
+.chart-section {
+  width: 460px;
+  background: linear-gradient(180deg, #fafafa, #ffffff);
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.barchart {
+  display: block;
+  margin: 8px 0;
+}
+
+.chart-axis {
+  stroke: #cccccc;
+  stroke-width: 1;
+}
+
+.chart-bar {
+  fill: #8888ff;
+  stroke: rgba(0, 0, 0, 0.06);
+  stroke-width: 1;
+}
+
+.chart-bar-0 {
+  fill: #4a7bd1;
+}
+
+.chart-bar-1 {
+  fill: A5BDE8;
+}
+
+.chart-bar-2 {
+  fill: #4ad18a;
+}
+
+.chart-label {
+  font-size: 12px;
+  fill: #333333;
+}
+
+.chart-value {
+  font-size: 12px;
+  fill: #222222;
+}
+
+.legend {
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+  color: #333;
+}
+
+.legend-box {
+  width: 14px;
+  height: 14px;
+  border-radius: 3px;
+  display: inline-block;
+}
+
+.income-box {
+  background: #4a7bd1;
+}
+
+.expense-box {
+  background: #d14a4a;
+}
+
+.savings-box {
+  background: #4ad18a;
+}
+
+@media (max-width: 900px) {
+  .container {
+    flex-direction: column;
+  }
+
+  .chart-section {
+    width: 100%;
+  }
+}
+
+@media (max-width: 600px) {
+  .app {
+    padding: 10px;
+  }
+
+  .container {
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .details-section,
+  .chart-section {
+    width: 100%;
+  }
+}
