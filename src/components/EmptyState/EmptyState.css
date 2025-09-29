@@ -1,0 +1,7 @@
+.ledger-empty { display: grid; justify-items: center; text-align: center; padding: 18px 12px 15px; }
+.empty-illustration { width: 118px; height: auto; color: var(--accent); }
+.ledger-empty h3 { margin: 8px 0 0; font-size: .98rem; color: var(--ink); letter-spacing: -.025em; }
+.ledger-empty p { margin: 5px 0 12px; max-width: 32ch; font-size: .82rem; line-height: 1.5; color: var(--muted); }
+.ledger-empty .btn { min-height: 34px; padding: 7px 12px; font-size: .78rem; }
+.ledger-empty .empty-add { border-color: color-mix(in srgb, var(--accent) 27%, var(--line)); color: var(--accent); }
+.empty-search { display: grid; place-items: center; width: 50px; height: 50px; border-radius: 15px; background: var(--surface-alt); color: var(--muted); }

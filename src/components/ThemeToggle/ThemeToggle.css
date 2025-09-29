@@ -1,0 +1,10 @@
+.theme-toggle.icon-button { width:36px; height:36px; min-width:36px; min-height:36px; color:var(--ink); border:1px solid var(--line); border-radius:9px; background:var(--surface); display:grid; place-items:center; padding:0; }
+.theme-toggle:hover { background:var(--surface-alt); }
+@media(prefers-reduced-motion:no-preference) {
+  ::view-transition-old(root) { animation:none; }
+  ::view-transition-new(root) { animation:ledger-theme-reveal .52s cubic-bezier(.22,.8,.25,1) both; mix-blend-mode:normal; }
+  @keyframes ledger-theme-reveal { from { clip-path:circle(0 at var(--theme-x,90%) var(--theme-y,3%)); } to { clip-path:circle(150vmax at var(--theme-x,90%) var(--theme-y,3%)); } }
+}
+@media(prefers-reduced-motion:reduce) {
+  ::view-transition-old(root), ::view-transition-new(root) { animation:none; }
+}

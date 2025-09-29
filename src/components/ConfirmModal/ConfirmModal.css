@@ -1,0 +1,14 @@
+.confirm-backdrop {
+  position: fixed; inset: 0; z-index: 90; display: grid; place-items: center;
+  padding: 18px; background: rgba(12, 30, 26, .42); backdrop-filter: blur(6px);
+}
+.confirm-dialog {
+  position: relative; width: min(100%, 390px); padding: 26px; border: 1px solid var(--line);
+  border-radius: 22px; background: var(--surface); box-shadow: 0 24px 85px rgba(0, 24, 17, .25); color: var(--ink);
+}
+.confirm-symbol { display: grid; place-items: center; width: 46px; height: 46px; color: var(--danger); background: color-mix(in srgb, var(--danger) 10%, var(--surface)); border-radius: 15px; }
+.confirm-close { position: absolute; top: 17px; right: 17px; }
+.confirm-dialog h2 { font-size: 1.27rem; letter-spacing: -.045em; margin: 18px 0 8px; }
+.confirm-dialog p { margin: 0; line-height: 1.5; color: var(--muted); overflow-wrap: anywhere; }
+.confirm-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 9px; margin-top: 24px; }
+.confirm-actions .confirm-destructive { background: #a83540; border-color: #a83540; color: #fff; }

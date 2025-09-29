@@ -1,0 +1,22 @@
+.ledger-item { list-style: none; overflow: hidden; }
+.ledger-item-inner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto; align-items: center; gap: 10px; min-height: 57px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.ledger-item:last-child .ledger-item-inner { border-bottom-color: transparent; }
+.ledger-category-icon {
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 11px;
+  background: color-mix(in srgb, var(--category-color) 19%, var(--surface)); font-size: 1.03rem;
+}
+.ledger-item-text { min-width: 0; display: grid; gap: 2px; }
+.ledger-category { color: var(--ink); font-weight: 650; font-size: .87rem; overflow-wrap: anywhere; }
+.ledger-note { color: var(--muted); font-size: .76rem; line-height: 1.4; overflow-wrap: anywhere; white-space: pre-line; }
+.ledger-amount { color: var(--ink); font-variant-numeric: tabular-nums; font-size: .88rem; font-weight: 650; }
+.ledger-row-actions { display: flex; gap: 3px; }
+.ledger-row-actions .icon-button { width: 29px; min-width: 0; height: 29px; min-height: 0; padding: 0; background: transparent; color: var(--muted); border-color: transparent; }
+.ledger-row-actions .icon-button:hover { color: var(--accent); background: var(--accent-soft); }
+.ledger-row-actions .delete-expense:hover { color: var(--danger); background: color-mix(in srgb,var(--danger) 9%, var(--surface)); }
+@media (max-width: 480px) {
+  .ledger-item-inner { gap: 6px; }
+  .ledger-category-icon { width: 29px; height: 32px; font-size: .9rem; }
+  .ledger-amount { font-size: .77rem; }
+  .ledger-row-actions { gap: 0; }
+  .ledger-row-actions .icon-button { width: 26px; min-height: 35px; }
+}

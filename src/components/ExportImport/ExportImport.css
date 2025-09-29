@@ -1,0 +1,9 @@
+.transfer-panel { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; padding: clamp(18px, 2.4vw, 26px); }
+.transfer-panel h2 { font-size: 1.1rem; letter-spacing: -.035em; margin: 0; color: var(--ink); }
+.transfer-actions { display: flex; gap: 7px; align-items: center; flex-wrap: wrap; }
+.transfer-actions .btn { min-height: 35px; font-size: .77rem; gap: 6px; }
+.transfer-actions .transfer-reset { color: var(--danger); }
+@media (max-width: 430px) {
+  .transfer-actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .transfer-actions .btn { justify-content: center; }
+}

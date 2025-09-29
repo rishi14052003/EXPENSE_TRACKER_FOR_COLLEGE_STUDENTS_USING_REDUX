@@ -1,0 +1,6 @@
+.ledger-panel { min-width: 0; padding: clamp(18px, 2.4vw, 26px); }
+.ledger-heading { display: flex; gap: 12px; justify-content: space-between; align-items: center; }
+.ledger-heading h2 { font-size: 1.12rem; letter-spacing: -.035em; line-height: 1.3; margin: 0; color: var(--ink); }
+.ledger-count { white-space: nowrap; color: var(--muted); font-size: .75rem; font-weight: 550; }
+.ledger-list { list-style: none; padding: 0; margin: 0; }
+.ledger-date { list-style: none; padding-top: 13px; padding-bottom: 3px; font-size: .69rem; font-weight: 700; letter-spacing: .035em; color: var(--muted); }
