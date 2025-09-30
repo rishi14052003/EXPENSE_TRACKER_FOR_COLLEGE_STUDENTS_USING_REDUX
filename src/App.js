@@ -1,11 +1,15 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { useDispatch, useSelector } from 'react-redux';
+import { useDispatch, useSelector, useStore } from 'react-redux';
 import { AnimatePresence, MotionConfig, motion, useDragControls, useReducedMotion } from 'framer-motion';
 import { Plus, X } from 'lucide-react';
 import Header, { MonthNavigator } from './components/Header/Header';
 import SummaryCards from './components/SummaryCards/SummaryCards';
 import ExpenseForm from './components/ExpenseForm/ExpenseForm';
 import ExpenseList from './components/ExpenseList/ExpenseList';
+import IncomeCard from './components/IncomeCard/IncomeCard';
+import BudgetPanel from './components/BudgetPanel/BudgetPanel';
+import CategoryPieChart from './components/Charts/CategoryPieChart';
+import MonthlyBarChart from './components/Charts/MonthlyBarChart';
 import ConfirmModal, { useDialogFocus } from './components/ConfirmModal/ConfirmModal';
 import ToastContainer from './components/Toast/ToastContainer';
 import ExportImport from './components/ExportImport/ExportImport';
@@ -31,6 +35,44 @@ function useMedia(query) {
     return () => media.removeEventListener('change', update);
   }, [query]);
   return matches;
+}
+
+function budgetPercentages(state) {
+  const result = new Map();
+  for (const entry of state.expenses) {
+    const month = entry.date.slice(0, 7);
+    const limit = state.budgets[month]?.[entry.category];
+    if (!limit) continue;
+    const key = month + '/' + entry.category;
+    const previous = result.get(key)?.amount || 0;
+    const amount = previous + Math.round(entry.amount * 100);
+    result.set(key, { month, category: entry.category, amount, ratio: amount / Math.round(limit * 100) });
+  }
+  return result;
+}
+
+function useBudgetWarnings(notify) {
+  const store = useStore();
+  useEffect(() => {
+    let previous = store.getState().expense;
+    let previousRatios = budgetPercentages(previous);
+    return store.subscribe(() => {
+      const next = store.getState().expense;
+      if (next.expenses === previous.expenses && next.budgets === previous.budgets) return;
+      const currentRatios = budgetPercentages(next);
+      for (const [key, { month, category, ratio }] of currentRatios) {
+        const before = previousRatios.get(key)?.ratio || 0;
+        const threshold = [1, 0.8].find(value => before < value && ratio >= value);
+        if (threshold) {
+          const period = new Intl.DateTimeFormat(undefined, { month: 'short', year: 'numeric' })
+            .format(new Date(month + '-15T12:00:00'));
+          notify(category + ' has reached ' + threshold * 100 + '% of its ' + period + ' budget.', { tone: 'warning' });
+        }
+      }
+      previous = next;
+      previousRatios = currentRatios;
+    });
+  }, [store, notify]);
 }
 
 function MobileForm({ onClose }) {
@@ -92,6 +134,7 @@ export default function App() {
     setToasts(current => [...current, { id, duration: 5000, ...options, message }]);
   }, []);
   const dismiss = useCallback(id => setToasts(current => current.filter(toast => toast.id !== id)), []);
+  useBudgetWarnings(notify);
 
   const closeSheet = useCallback(() => {
     setSheetOpen(false);
@@ -141,6 +184,14 @@ export default function App() {
               onDelete={row => setConfirmation({ type: 'delete', row })} onAdd={() => openForm(null)} /></motion.div>
             {!mobile && <motion.div variants={section} ref={formRef} id="expense-form"><ExpenseForm key={month} /></motion.div>}
           </div>
+          <motion.section variants={section} aria-labelledby="insights-title" className="dashboard-group">
+            <h2 id="insights-title">Spending insights</h2>
+            <div className="chart-grid"><CategoryPieChart /><MonthlyBarChart /></div>
+          </motion.section>
+          <motion.section variants={section} aria-labelledby="planning-title" className="dashboard-group">
+            <h2 id="planning-title">Monthly plan</h2>
+            <div className="planning-grid"><BudgetPanel /><IncomeCard /></div>
+          </motion.section>
           <motion.div variants={section}><ExportImport notify={notify} onReset={() => setConfirmation({ type: 'reset' })} /></motion.div>
         </motion.div> : <Skeleton />}
       </main>
