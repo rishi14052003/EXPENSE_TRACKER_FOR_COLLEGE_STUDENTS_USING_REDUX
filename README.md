@@ -1,141 +1,86 @@
-Expense Tracker 💰
-This is a modern, responsive Expense Tracker application designed for simple and effective personal financial management. It operates entirely within the browser, providing a quick, private, and lightweight solution for logging and visualizing your daily, weekly, or monthly spending without requiring a server or database.
+# Pocket Ledger
 
-Key Features ✨
-Local Data Storage: All your expense data is stored securely and privately within your browser's Local Storage. No cloud services or accounts are required.
+Pocket Ledger is a browser-based expense tracker for college students. Choose a month to see its income, spending, savings, category budgets and savings goal. Entries and settings are stored in the current browser on this device.
 
-Intuitive Interface: Easily add, edit, and delete transactions with a clean and user-friendly design.
+## Run locally
 
-Financial Overview: Provides an immediate summary of your total income, total expenses, and net balance.
+Use Node.js with npm from the repository root.
 
-Visual Reports: Likely displays spending distribution (e.g., using basic charts or lists) based on categories.
+```sh
+npm ci
+npm start
+```
 
-100% Client-Side: Works entirely offline once loaded, making it fast and reliable.
+The development server opens at `http://localhost:3000`.
 
-Technology Stack
-Frontend: HTML5, CSS3, JavaScript (or a lightweight framework like Vue/React if used).
+| Command | What it does |
+| --- | --- |
+| `npm start` | Starts the CRA development server. |
+| `npm test` | Runs Jest in watch mode. |
+| `npm test -- --watchAll=false --runInBand` | Runs the test suite once. |
+| `npm exec -- eslint src --max-warnings=0` | Checks the source and tests for lint warnings and errors. |
+| `npm run build` | Creates the production site in `build/`. |
 
-Data Persistence: Browser Local Storage (or sessionStorage for temporary data).
+## Features
 
-Installation and Usage
-Since this is a client-side application, getting started is extremely easy.
+- Add expenses with a date, category, amount and optional note. Choose from nine categories or enter your own. Edit by ID and confirm deletion, with five seconds to undo.
+- Browse months and filter the ledger by search text, category or amount range. Sort by date, amount or category in either direction.
+- Enter monthly income and track savings, including deficits. Compare income and expenses over six months and see how much each category contributes to the current month.
+- Set monthly category limits. Progress bars change color at 70% and above 100%, and notifications announce when spending reaches 80% or 100%.
+- Set a monthly savings goal and follow its progress ring. Reaching the goal triggers a celebration when animations are enabled.
+- Choose INR (default), USD, EUR or GBP. The setting changes formatting. Amounts retain their entered values.
+- Use the system theme by default or toggle between light and dark. The dashboard respects the device’s reduced-motion setting.
+- On mobile, open the expense editor from the floating button. Use Enter to submit and Escape to cancel an edit or dismiss a dialog.
+- Export expenses from all months to CSV, import CSV entries, or download a JSON snapshot of the full tracker. Reset All asks for confirmation.
 
-1. Direct Access
-You can simply open the index.html file in any modern web browser to run the application immediately.
+## Storage and CSV
 
-file:///path/to/your/repo/index.html
-2. Local Hosting (Recommended for Development)
-For development or to simulate a deployed environment, you can use a simple local web server:
+The Redux middleware saves the expense slice after actions and debounces income changes. On the first visit with data from the original tracker, valid expenses acquire stable IDs. Undated entries use the local date of migration. The original income belongs to that month.
 
-Install a lightweight server:
+CSV uses `date`, `category`, `amount` and optional `note` columns. Dates use `YYYY-MM-DD`. Use positive decimal amounts with up to two decimal places, up to 100,000,000 per entry. The importer appends valid rows and reports how many rows it skipped. For example:
 
-Bash
+```csv
+date,category,amount,note
+2026-09-08,Books,450.00,Lab manual
+2026-09-09,Food,85.50,"Lunch, campus cafe"
+```
 
-npm install -g http-server
-Navigate to the project directory and start the server:
+## Folder structure
 
-Bash
+```text
+public/                 HTML shell, icons, web manifest and robots.txt
+src/
+  index.js, index.css   React entry point and global theme
+  App.js, App.css       Dashboard layout and interactions
+  App.test.js           Provider-backed dashboard tests
+  setupTests.js         Jest environment setup
+  reportWebVitals.js    CRA performance reporting helper
+  components/
+    Header/             Branding, currency, month selection and spending ticker
+    SummaryCards/       Monthly income, spending and savings
+    ExpenseForm/        Expense entry and editing
+    ExpenseList/        Transaction history
+    ExpenseItem/        Individual transaction and actions
+    Filters/            Search, filters and sort controls
+    IncomeCard/         Income and savings goal
+    BudgetPanel/        Monthly limits and category progress
+    Charts/             Category pie and monthly comparison
+    ConfirmModal/       Confirmation and keyboard focus management
+    Toast/              Timed notifications with undo
+    ThemeToggle/        Theme switch
+    ExportImport/       CSV transfer, JSON backup and reset
+    EmptyState/         Empty ledger illustration
+  hooks/                Animated number display
+  redux/                Store, slice, selectors, persistence and tests
+  utils/                Categories, validation, dates, currency and CSV
+```
 
-cd expense-tracker/
-http-server
-Access the application:
-Open your browser and navigate to the address provided (usually http://127.0.0.1:8080).
+## Tech stack
 
-Project Structure
-A typical structure for this type of project:
+React 19, Redux Toolkit, React Redux, Create React App (`react-scripts`), Recharts, Framer Motion, canvas-confetti, Lucide icons and plain CSS. DM Sans is bundled locally. Jest and React Testing Library cover the state and interface.
 
-.
-├── index.html          # Main application file
-├── css/
-│   └── style.css       # Styling for the application
-├── js/
-│   └── script.js       # Core application logic and DOM manipulation
-└── README.md
-Data Backup and Migration
-Important: Since data is stored locally, it is tied to the specific browser and device you are using. Clearing your browser's local storage (e.g., clearing browser data) will permanently delete your financial records.
+## Screenshots
 
-We recommend implementing a simple Export/Import function (e.g., to CSV/JSON) for data backup.
+_Screenshot placeholder — desktop monthly dashboard._
 
-Contributing
-We welcome contributions to improve the features, design, or stability of this local expense tracker!
-
-Fork the Project.
-
-Create your Feature Branch (git checkout -b feature/AmazingFeature).
-
-Commit your Changes (git commit -m 'Add some AmazingFeature').
-
-Push to the Branch (git push origin feature/AmazingFeature).
-
-Open a Pull Request.
-
-# Getting Started with Create React App
-
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
-
-## Available Scripts
-
-In the project directory, you can run:
-
-### `npm start`
-
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
-
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+_Screenshot placeholder — mobile expense form._
